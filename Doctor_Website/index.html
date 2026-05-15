@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="dashboard-layout">
+    <main class="main-content">
+      <div class="page-heading">
+        <h1>Doctor Dashboard</h1>
+        <a class="chat-link" href="chat.html">Open Direct Chat</a>
+      </div>
+
+      <div class="cards">
+        <div class="card" id="allPatientsCard" role="button" tabindex="0" aria-controls="patientList">
+          <h3>Total Patients</h3>
+          <p id="patients">0</p>
+        </div>
+
+        <div class="card">
+          <h3>Active Cases</h3>
+          <p id="active">0</p>
+        </div>
+
+        <div class="card critical-card" id="criticalCard" role="button" tabindex="0" aria-controls="patientList">
+          <h3>Level-3 Patients</h3>
+          <p id="critical">0</p>
+        </div>
+
+        <div class="card appointments-card" id="appointmentsCard" role="button" tabindex="0" aria-controls="patientList">
+          <h3>Appointments</h3>
+          <p id="today">0</p>
+        </div>
+      </div>
+
+      <section class="patient-detail-area" id="patientDetailArea" aria-live="polite">
+        <div class="empty-state">Click a patient name to show child_daily_tasks and autism_daily_report here.</div>
+      </section>
+    </main>
+
+    <aside class="patient-panel">
+      <h2 id="patientPanelTitle">Patients List</h2>
+      <div id="patientList"></div>
+
+      <section class="dashboard-messages" aria-label="Patient messages">
+        <div class="message-panel-heading">
+          <h2>Patient Messages</h2>
+          <a href="chat.html">Open Chat</a>
+        </div>
+        <div id="dashboardMessages">
+          <div class="empty-state">No patient messages yet.</div>
+        </div>
+      </section>
+    </aside>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
