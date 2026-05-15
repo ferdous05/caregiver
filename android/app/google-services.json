@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "279732525140",
+    "project_id": "caregiver-45467",
+    "storage_bucket": "caregiver-45467.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:279732525140:android:25d99659c8cb373bdb35c1",
+        "android_client_info": {
+          "package_name": "com.example.caregiver"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyByeFnQdbGnGpFUwUFcFMEWTzz9OyikeGc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
