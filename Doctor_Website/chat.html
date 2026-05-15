@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Doctor Patient Chat</title>
+  <link rel="stylesheet" href="chat.css">
+</head>
+<body>
+  <main class="container">
+    <aside class="sidebar" aria-label="Patient chats">
+      <a class="back-link" href="index.html">Back to dashboard</a>
+      <h2>Patient Chats</h2>
+      <div id="chatList">
+        <div class="empty-chat">Waiting for patient messages...</div>
+      </div>
+    </aside>
+
+    <section class="chatBox" aria-label="Selected chat">
+      <header id="chatHeader">
+        <h3 id="chatTitle">Select a patient</h3>
+        <p id="chatSubtitle">Messages from your Flutter app will appear here live.</p>
+      </header>
+
+      <div id="messages">
+        <div class="empty-chat">Choose a patient chat from the left.</div>
+      </div>
+
+      <form class="inputBox" id="messageForm">
+        <input id="msgInput" placeholder="Type message..." autocomplete="off" disabled>
+        <button id="sendButton" type="submit" disabled>Send</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/8.10.1/firebase-firestore.js"></script>
+  <script src="chat.js"></script>
+</body>
+</html>

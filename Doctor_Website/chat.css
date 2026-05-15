@@ -1,0 +1,272 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  --page-bg: #f4f6fa;
+  --surface: #ffffff;
+  --surface-soft: #f7fbff;
+  --text: #142033;
+  --muted: #667085;
+  --primary: #1456a0;
+  --primary-dark: #0e3768;
+  --accent: #0f9f8f;
+  --border: #dde8f3;
+  --shadow: 0 12px 32px rgba(16, 42, 86, 0.1);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.container {
+  display: grid;
+  grid-template-columns: 320px minmax(0, 1fr);
+  height: 100vh;
+}
+
+.sidebar {
+  min-width: 0;
+  padding: 18px;
+  overflow-y: auto;
+  background: var(--surface);
+  border-right: 1px solid var(--border);
+}
+
+.back-link {
+  display: inline-flex;
+  margin-bottom: 18px;
+  color: var(--primary);
+  font-size: 14px;
+  font-weight: 800;
+  text-decoration: none;
+}
+
+.sidebar h2 {
+  margin: 0 0 15px;
+  color: var(--primary-dark);
+  font-size: 24px;
+}
+
+#chatList {
+  display: grid;
+  gap: 10px;
+}
+
+.chat-item {
+  position: relative;
+  display: grid;
+  gap: 5px;
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--text);
+  cursor: pointer;
+  text-align: left;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.16s ease;
+}
+
+.chat-item.unread {
+  border-color: rgba(201, 49, 49, 0.38);
+  background: #fff8f5;
+  padding-right: 42px;
+}
+
+.chat-item.unread::after {
+  content: "!";
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: #c93131;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 900;
+}
+
+.chat-item:hover,
+.chat-item:focus-visible,
+.chat-item.active {
+  border-color: rgba(20, 86, 160, 0.4);
+  background: #edf6ff;
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.chat-item strong {
+  font-size: 15px;
+}
+
+.chat-item small,
+.chat-item span {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+}
+
+.chatBox {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+}
+
+#chatHeader {
+  padding: 17px 20px;
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+#chatHeader h3 {
+  margin: 0;
+  color: var(--primary-dark);
+  font-size: 22px;
+}
+
+#chatSubtitle {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+#chatSubtitle.error-text {
+  color: #c93131;
+  font-weight: 800;
+}
+
+#messages {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 16px;
+  overflow-y: auto;
+}
+
+.empty-chat {
+  padding: 16px;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
+  background: var(--surface-soft);
+  color: var(--muted);
+  font-weight: 700;
+  text-align: center;
+}
+
+.empty-chat.error {
+  color: #c93131;
+  background: #fff1f1;
+}
+
+.msg {
+  max-width: min(70%, 620px);
+  padding: 10px 13px;
+  border-radius: 15px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  overflow-wrap: anywhere;
+}
+
+.msg.me {
+  align-self: flex-end;
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #ffffff;
+}
+
+.msg.other {
+  align-self: flex-start;
+}
+
+.message-meta {
+  margin-bottom: 5px;
+  color: var(--muted);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.msg.me .message-meta {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.msg p {
+  margin: 0;
+  line-height: 1.45;
+}
+
+.inputBox {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 100px;
+  gap: 10px;
+  padding: 12px;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+}
+
+.inputBox input {
+  min-width: 0;
+  min-height: 46px;
+  padding: 0 15px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface-soft);
+  outline: none;
+}
+
+.inputBox input:focus {
+  border-color: rgba(20, 86, 160, 0.55);
+  box-shadow: 0 0 0 4px rgba(20, 86, 160, 0.12);
+}
+
+.inputBox button {
+  min-height: 46px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--primary);
+  color: #ffffff;
+  cursor: pointer;
+  font-weight: 800;
+}
+
+.inputBox button:disabled,
+.inputBox input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.inputBox button:hover:not(:disabled) {
+  background: var(--primary-dark);
+}
+
+@media (max-width: 760px) {
+  .container {
+    grid-template-columns: 1fr;
+    grid-template-rows: 280px minmax(0, 1fr);
+  }
+
+  .sidebar {
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .msg {
+    max-width: 86%;
+  }
+}
